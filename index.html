@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Someone Special 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+overflow:hidden;
+color:white;
+}
+
+/* HEADER */
+
+.hero{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+z-index:5;
+transition:all .8s ease;
+}
+
+.hero.active{
+top:20px;
+transform:translateX(-50%);
+}
+
+.hero h1{font-size:2.5rem;}
+
+#name{font-weight:700;}
+
+.hero p{opacity:.9;}
+
+button{
+padding:10px 30px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff5f7e;
+font-weight:600;
+cursor:pointer;
+margin-top:10px;
+}
+
+/* MAIN */
+
+.main{
+display:none;
+height:100vh;
+width:100%;
+padding:120px 60px 60px;
+gap:60px;
+}
+
+/* TEXT PANEL */
+
+.text-panel{
+flex:1;
+background:rgba(255,255,255,.25);
+backdrop-filter:blur(15px);
+border-radius:30px;
+padding:40px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.text-panel h2{
+margin-bottom:20px;
+}
+
+.text-panel p{
+font-size:.95rem;
+line-height:1.6;
+margin-bottom:18px;
+}
+
+.signature{
+font-style:italic;
+opacity:.8;
+}
+
+.text-panel button{
+align-self:flex-start;
+margin-top:20px;
+}
+
+/* IMAGE PANEL */
+
+.image-panel{
+flex:1;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.image-wrapper{
+width:100%;
+height:100%;
+border-radius:30px;
+overflow:hidden;
+box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+
+.image-wrapper img{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(.9);
+transition: opacity 0.5s ease-in-out;
+}
+
+/* HEARTS */
+
+.hearts span{
+position:absolute;
+bottom:-50px;
+animation:float 6s linear infinite;
+z-index:10;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-800px);opacity:0;}
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+.main{
+flex-direction:column;
+padding:160px 30px 30px;
+gap:30px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hearts"></div>
+
+<div class="hero" id="hero">
+<h1>Hi <span id="name"></span> 💖</h1>
+<p>I made something just for you.</p>
+<button id="start">Click Me</button>
+</div>
+
+<div class="main" id="main">
+
+<div class="text-panel">
+<h2 id="cardTitle">Happy Valentine’s Day 🌹</h2>
+
+<p id="cardText">
+You don’t have to be mine for me to admire you.
+Your presence genuinely makes things brighter.
+Your smile, your laugh, even the smallest things — they don’t go unnoticed.
+</p>
+
+<div class="signature" id="cardSignature">— Someone who admires you</div>
+
+<button id="nextText">Next</button>
+</div>
+
+<div class="image-panel">
+<div class="image-wrapper">
+<img id="photo" src="micah1.jpeg">
+</div>
+</div>
+
+</div>
+
+<script>
+
+const herName="Micah Ella Madriaga";
+
+let i=0;
+const nameEl=document.getElementById("name");
+
+function type(){
+if(i<herName.length){
+nameEl.innerHTML+=herName.charAt(i);
+i++;
+setTimeout(type,120);
+}
+}
+type();
+
+const start=document.getElementById("start");
+const main=document.getElementById("main");
+const music=document.getElementById("bgMusic");
+const hero=document.getElementById("hero");
+
+start.onclick=()=>{
+hero.classList.add("active");
+main.style.display="flex";
+start.style.display="none";
+music.volume=.3;
+music.play();
+};
+
+// hearts
+setInterval(()=>{
+let h=document.createElement("span");
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"%";
+h.style.fontSize=Math.random()*20+15+"px";
+document.querySelector(".hearts").appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},400);
+
+// gallery auto-slide
+const photos=["micah1.jpeg","micah2.jpeg","micah3.jpeg"];
+let index=0;
+const photoEl=document.getElementById("photo");
+
+setInterval(()=>{
+index=(index+1)%photos.length;
+photoEl.src = photos[index];
+},3000); // changes image every 3 seconds
+
+// text cards with more content
+const cards=[
+  {
+    title:"Happy Valentine’s Day 🌹",
+    text:"You don’t have to be mine for me to admire you. Your presence genuinely makes things brighter. Your smile, your laugh, even the smallest things — they don’t go unnoticed.",
+    signature:"— Someone who admires you"
+  },
+  {
+    title:"Thinking of You 💖",
+    text:"I made this page because sometimes feelings are easier shared quietly. No pressure. No expectations. Just a reminder that someone out here thinks you’re amazing exactly as you are.",
+    signature:"— Always thinking of you"
+  },
+  {
+    title:"Wishing You Happiness 🌟",
+    text:"Whatever path life takes you on, I hope it’s filled with happiness, peace, and moments that make you smile the way you make others smile.",
+    signature:"— With love"
+  },
+  {
+    title:"A Little Reminder ✨",
+    text:"Even on ordinary days, you have the power to make someone’s day brighter. Your kindness and laughter ripple farther than you know. Never underestimate the joy you bring to others.",
+    signature:"— Keep shining"
+  },
+  {
+    title:"You Are Amazing 💕",
+    text:"This page is just a small way to say that someone out here admires you for exactly who you are. Keep being yourself, because that is more than enough, and it’s truly inspiring.",
+    signature:"— Always here for you"
+  }
+];
+
+let currentCard=0;
+
+const cardTitle = document.getElementById("cardTitle");
+const cardText = document.getElementById("cardText");
+const cardSignature = document.getElementById("cardSignature");
+const nextBtn = document.getElementById("nextText");
+
+nextBtn.onclick = ()=>{
+  currentCard = (currentCard+1)%cards.length;
+  cardTitle.innerText = cards[currentCard].title;
+  cardText.innerText = cards[currentCard].text;
+  cardSignature.innerText = cards[currentCard].signature;
+};
+
+</script>
+
+</body>
+</html>
